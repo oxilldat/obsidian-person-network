@@ -1,141 +1,122 @@
-# Person Network
+<p align="center"><img src="https://img.shields.io/badge/Obsidian-1.10.2%2B-D2495B?logo=obsidian&amp;logoColor=white" alt="Obsidian 1.10.2+"></p>
 
-Person Network turns notes about people into an interactive relationship map in Obsidian. It works locally, reads data from frontmatter, and can be opened as a standalone graph or as a custom view inside Bases.
+<p align="center"><img src="docs/readme/cover.png" alt="Person Network for Obsidian" width="100%"></p>
 
-[Русская версия](README.ru.md)
+<p align="center"><a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh-CN.md">简体中文</a><br>
+<a href="#demo">Demo</a> · <a href="#get-started-beginner">Get started: Beginner</a> · <a href="#get-started-advanced">Get started: Advanced</a> · <a href="#support">Support</a> · <a href="LICENSE">MIT License</a></p>
 
-![Person Network graph](image/graph-overview.gif)
+Person Network builds a relationship graph from note properties. Click a person in the graph to open their note.
 
-## Features
+## Demo
 
-- Two layouts: rotating planetary orbits and a free spatial layout with group circles.
-- Photos, names, companies, roles, connections, and potential contacts.
-- A personal note selected in the plugin settings, with no special frontmatter flag required.
-- Filters for any frontmatter property with all/any matching.
-- One shared group set across the standalone graph and every Bases view.
-- Smooth focus for a person's connections or members of the same company on hover.
-- Non-destructive photo framing that leaves the original image unchanged.
-- Automatic persistence of filters, zoom, camera position, and display options.
-- PNG export of the current graph.
-- Russian and English interface matching the Obsidian language.
+<p align="center"><img src="docs/readme/demo.gif" alt="Open the network, find Maya and open the note for Leo" width="100%"></p>
+<p align="center"><em>Open the network, find Maya and open the note for Leo</em></p>
 
-## Installation
+## Get started: Beginner
 
-Install **Person Network** from **Settings → Community plugins → Browse**.
+### 1. Install Person Network
 
-For manual installation:
+In Obsidian, open **Settings → Community plugins → Browse**.
 
-1. Download `main.js`, `manifest.json`, and `styles.css` from the latest GitHub release.
-2. Create `.obsidian/plugins/person-network/` inside your vault.
-3. Copy the three files into that folder.
-4. Enable Person Network under Community plugins.
+Search for Person Network, then select **Install** and **Enable**.
 
-## Quick start
+### 2. Create three notes
 
-Create one note per person and add frontmatter:
+Create the notes `Maya Chen`, `Leo Park`, and `Nora Vale`. In Source mode, paste the matching block, including the `---` delimiters, at the very top of each note. Names and the company in this example are fictional.
+
+`Maya Chen`
 
 ```yaml
 ---
-tags:
-  - person
-name: Jane Doe
-photo: attachments/jane.jpg
-company: Acme Corp
+tags: [person]
 relation: friend
+company: Northstar
 potential_contacts:
-  - John Smith
-  - "[[People/Kyle Reese|Kyle Reese]]"
-layers:
-  - family
-  - work
+  - "[[Leo Park]]"
 ---
 ```
 
-Open the graph from the ribbon or run **Open person network** from the command palette. Then select your personal note in the plugin settings.
-
-![Person note properties](image/frontmatter.png)
-
-## Note data
-
-| Property | Type | Purpose |
-| --- | --- | --- |
-| recognition tag | tag | Includes the note in the graph. Default: `person`. |
-| `name` | text | Name displayed on the card. The file name is used when empty. |
-| `photo` | text | Vault-relative path to an image. |
-| `relation` | text | A role configured in the plugin settings. |
-| `company` | text | Company displayed below the person's name. |
-| `potential_contacts` | list | Names or wikilinks of connected people. |
-| `layers` | list | Group identifiers assigned to the person. |
-
-The recognition tag and the `name`, `photo`, `relation`, `potential_contacts`, and `layers` property names are configurable. The `company` property name is fixed.
-
-## Layouts
-
-### Orbit
-
-The personal note stays in the center. Everyone else is placed on rings according to the role position score from 1 to 10. People from the same company occupy neighboring sections of an orbit. Cards rotate with their connections; rotation can be disabled in the **Display** panel.
-
-The orbital layout uses fixed geometry and does not depend on force simulation. Group controls are hidden in this layout.
-
-### Space
-
-The personal note becomes a regular graph member. Visible groups are drawn as translucent Euler circles: a member of one group remains inside that circle, a shared member stays in the intersection, and a person without a visible group remains outside all circles.
-
-The two highest-priority visible groups are drawn at the same time. A group with only one visible member remains in the list but does not draw a circle.
-
-## Roles
-
-A role controls the card border color and style. Its position score from 1 to 10 also selects the person's orbit: a higher value places the person closer to the center.
-
-The `relation` value must match a configured role name. An unknown value uses the default style and produces a warning.
-
-![Role settings](image/settings-roles.png)
-
-## Groups
-
-Groups are configured for the **Space** layout. Each group has a name, unique identifier, color, and priority. Assign members through the shared frontmatter list:
+`Leo Park`
 
 ```yaml
-layers:
-  - family
-  - project-alpha
+---
+tags: [person]
+relation: colleague
+company: Northstar
+---
 ```
 
-The groups button opens a compact graph panel. The eye button hides the circle, while the person button hides all group members. Group definitions and visibility are shared by the standalone graph and every Bases view; membership always comes from the shared frontmatter property.
+`Nora Vale`
 
-## Filters and display
+```yaml
+---
+tags: [person]
+relation: friend
+---
+```
 
-Open the graph panel with the gear button.
+![Person note properties with group membership](docs/readme/01-person-properties-groups.png)
 
-- **Filters** searches people and creates conditions for any frontmatter property. Conditions can match all rules or any rule.
-- **Display** switches the layout, relationship lines, and potential contacts, and adjusts card size and line thickness. Orbit rotation is also controlled here.
+### 3. Filter the graph and open a note
 
-![Filters and display settings](image/control-panel.gif)
+1. Open the command palette and run **Open person network**. The graph should show three people and a line between Maya and Leo. If the line is hidden, open the gear panel and enable relationship lines under **Display**.
+2. On desktop, hover over Maya to see her connection to Leo. In the gear panel, open **Filters** and search for `Maya`. Only Maya’s card should remain. Clear the search to see Leo again, then close the gear panel.
+3. Click Leo’s card. Obsidian opens the `Leo Park` note.
 
-Hover over a person to fade unrelated cards and reveal their connections. Hover over a company name to focus people from that company. Hold `Shift` when the tooltip covers useful graph content.
+![Person Network graph with the Filters panel open](docs/readme/02-graph-filters.png)
 
-Double-click empty space to fit the graph into the view. Use the mouse wheel to zoom and drag empty space to pan.
+## Get started: Advanced
 
-## Contacts
+### Note properties
 
-The contacts property accepts plain names and wikilinks. Person Network resolves note paths and aliases. A matched person becomes a connection; an unmatched name becomes a potential contact.
+| Property | Value |
+| --- | --- |
+| `tags` | Include `person` to show the note in the graph. |
+| `name` | Display name. Leave it empty to use the file name. |
+| `photo` | Path to an image within the vault, such as `Attachments/maya.jpg`. |
+| `relation` | Role name from the plugin settings, such as `friend`. |
+| `company` | Company name displayed below the person’s name. |
+| `potential_contacts` | List of names or wikilinks. |
+| `layers` | List of group IDs, such as `[family, project-alpha]`. |
 
-Click a potential contact to create a note. The destination folder and template note are configurable. Use `{{name}}` inside the template to insert the person's name.
+Change the recognition tag and property names in the Person Network settings. The `company` key is fixed. For example, after mapping the name field to `full_name`, use `full_name: Maya Chen` to set the label. Use **Exclude paths** to omit a comma-separated list of folders or files.
 
-## Photos
+### Roles, companies, and layouts
 
-Right-click a person and choose **Edit photo crop**. Move the photo inside the square and adjust zoom. Person Network stores only framing values in `data.json`; it does not modify or duplicate the source image.
+A role sets the card border color and style. Its score runs from 1 to 10. Higher scores place people closer to the center in **Orbit**. An unknown role uses the default appearance and triggers a warning. The graph also flags duplicate names.
 
-The editor is also available for the personal note at the center of the orbital layout.
+In **Orbit**, select your own note in the plugin settings to put it at the center. If no note is selected, set a custom center label in plugin settings. People from the same company occupy nearby positions on the same orbit. You can pause rotation in **Display**.
 
-## Bases
+In **Space**, cards move in a free layout and your own note is a regular node. Use the display controls to adjust the layout forces. Hover over a person to highlight their connections or over a company name to highlight people from that company. Hold `Shift` to hide the tooltip.
 
-With the Bases core plugin enabled, select **Person Network** as a Bases view. Bases filters determine which notes appear, while view options map the name, photo, relation, and contacts properties. Every Bases view keeps its own filters and view options, while all graph views use the same group definitions.
+### Groups and Euler circles
 
-Bases integration can be disabled in the Person Network settings. Reload the plugin or Obsidian after changing this option.
+In the plugin settings, create a group with a name, unique ID, color, and priority. For a group with ID `project-alpha`, add `layers: [project-alpha]` to each member’s properties. With two IDs, a person belongs to both groups and appears in their overlap in **Space**. A group with one visible member stays in the list without drawing a circle.
 
-![Person Network in Bases](image/bases-view.png)
+Use the graph’s groups panel to hide a circle with the eye button or hide its members with the person button. Group definitions and visibility are shared by the standalone graph and Bases views. You can edit group definitions in plugin settings in either layout.
 
-## Privacy
+### Filters, navigation, and export
 
-Person Network works locally inside the vault. It makes no network requests, requires no account, displays no ads, and collects no telemetry.
+Use **Filters** to search and add conditions on note properties. For example, set `company` to equal `Northstar` and `relation` to equal `colleague`. Match all conditions to show Northstar colleagues, or match any to show anyone who meets either condition.
+
+Use **Display** to switch layouts, toggle relationship lines and potential contacts, and adjust card size and line thickness. On desktop, scroll to zoom, drag empty space to pan, and double-click empty space to fit the graph in the view. The graph remembers filters, zoom, camera position, and display options. Use PNG export to save the current graph as an image.
+
+![Space layout with shared groups and an active filter](docs/readme/03-space-groups-filter.png)
+
+### Contacts and photos
+
+Use a plain name, a wikilink such as `[[People/Leo Park|Leo]]`, or a note alias in the contacts list. A resolved person becomes a connection. An unresolved entry appears as a potential contact when that display option is enabled. Click a potential contact to create a note using the folder and template selected in plugin settings. In the template, `{{name}}` becomes the contact’s name.
+
+On desktop, right-click a card and choose **Edit photo crop**. Move and zoom the photo inside the square. The framing is saved in plugin settings and the source image is preserved. This also works for the center card in **Orbit**.
+
+### Bases
+
+Enable the **Bases** core plugin, open a base, and add a **Person Network** view. Use Bases filters to select the available notes. In that view’s options, map the name, photo, role, and contacts fields, and set relationship lines, potential contacts, and link distance as needed. Each Bases view has its own filters and options and uses the shared groups. If you change the Bases integration toggle in plugin settings, reload the plugin or Obsidian.
+
+![Person Network view in Bases](docs/readme/04-bases-view.png)
+
+The plugin runs locally on desktop and mobile without an account or telemetry. The interface is available in English and Russian.
+
+## Support
+
+[GitHub Issues](https://github.com/oxilldat/obsidian-person-network/issues) · [Telegram](https://t.me/oxilldat) · [Boosty](https://boosty.to/oxilldat) · [YouTube](https://www.youtube.com/@oxilldat)
