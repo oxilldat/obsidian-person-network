@@ -1,9 +1,18 @@
-<p align="center"><img src="https://img.shields.io/badge/Obsidian-1.10.2%2B-D2495B?logo=obsidian&amp;logoColor=white" alt="Obsidian 1.10.2+"></p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Obsidian-1.10.2%2B-D2495B?logo=obsidian&amp;logoColor=white" alt="Obsidian 1.10.2+">
+</p>
 
-<p align="center"><img src="docs/readme/cover.png" alt="Person Network for Obsidian" width="100%"></p>
+<p align="center">
+  <img src="docs/readme/cover.png" alt="Person Network for Obsidian" width="100%">
+</p>
 
-<p align="center"><a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh-CN.md">简体中文</a><br>
-<a href="#演示">演示</a> · <a href="#快速上手入门">快速上手：入门</a> · <a href="#快速上手进阶">快速上手：进阶</a> · <a href="#支持">支持</a> · <a href="LICENSE">MIT 许可证</a></p>
+<p align="center">
+  <a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh-CN.md">简体中文</a>
+</p>
+
+<p align="center">
+  <a href="#演示">演示</a> · <a href="#快速上手入门">快速上手：入门</a> · <a href="#快速上手进阶">快速上手：进阶</a> · <a href="#支持">支持</a> · <a href="LICENSE">MIT 许可证</a>
+</p>
 
 Person Network 根据笔记属性绘制人物关系图。点击图中的人物即可打开对应笔记。
 

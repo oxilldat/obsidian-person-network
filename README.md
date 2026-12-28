@@ -1,9 +1,18 @@
-<p align="center"><img src="https://img.shields.io/badge/Obsidian-1.10.2%2B-D2495B?logo=obsidian&amp;logoColor=white" alt="Obsidian 1.10.2+"></p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Obsidian-1.10.2%2B-D2495B?logo=obsidian&amp;logoColor=white" alt="Obsidian 1.10.2+">
+</p>
 
-<p align="center"><img src="docs/readme/cover.png" alt="Person Network for Obsidian" width="100%"></p>
+<p align="center">
+  <img src="docs/readme/cover.png" alt="Person Network for Obsidian" width="100%">
+</p>
 
-<p align="center"><a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh-CN.md">简体中文</a><br>
-<a href="#demo">Demo</a> · <a href="#get-started-beginner">Get started: Beginner</a> · <a href="#get-started-advanced">Get started: Advanced</a> · <a href="#support">Support</a> · <a href="LICENSE">MIT License</a></p>
+<p align="center">
+  <a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh-CN.md">简体中文</a>
+</p>
+
+<p align="center">
+  <a href="#demo">Demo</a> · <a href="#get-started-beginner">Get started: Beginner</a> · <a href="#get-started-advanced">Get started: Advanced</a> · <a href="#support">Support</a> · <a href="LICENSE">MIT License</a>
+</p>
 
 Person Network builds a relationship graph from note properties. Click a person in the graph to open their note.
 

@@ -1,9 +1,18 @@
-<p align="center"><img src="https://img.shields.io/badge/Obsidian-1.10.2%2B-D2495B?logo=obsidian&amp;logoColor=white" alt="Obsidian 1.10.2+"></p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Obsidian-1.10.2%2B-D2495B?logo=obsidian&amp;logoColor=white" alt="Obsidian 1.10.2+">
+</p>
 
-<p align="center"><img src="docs/readme/cover.png" alt="Person Network for Obsidian" width="100%"></p>
+<p align="center">
+  <img src="docs/readme/cover.png" alt="Person Network for Obsidian" width="100%">
+</p>
 
-<p align="center"><a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh-CN.md">简体中文</a><br>
-<a href="#демо">Демо</a> · <a href="#начало-работы-новичкам">Начало работы: новичкам</a> · <a href="#начало-работы-продвинутым">Начало работы: продвинутым</a> · <a href="#поддержка">Поддержка</a> · <a href="LICENSE">Лицензия MIT</a></p>
+<p align="center">
+  <a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh-CN.md">简体中文</a>
+</p>
+
+<p align="center">
+  <a href="#демо">Демо</a> · <a href="#начало-работы-новичкам">Начало работы: новичкам</a> · <a href="#начало-работы-продвинутым">Начало работы: продвинутым</a> · <a href="#поддержка">Поддержка</a> · <a href="LICENSE">Лицензия MIT</a>
+</p>
 
 Person Network строит граф связей по свойствам заметок. Нажми на человека в графе, чтобы открыть его заметку.
 
