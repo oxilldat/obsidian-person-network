@@ -115,12 +115,7 @@ export class PersonNetworkBasesView extends BasesView {
 				const person = id === CENTER_NODE_ID
 					? this.peopleById.get(this.plugin.settings.selfNotePath)
 					: this.peopleById.get(id);
-				if (person) showNodeContextMenu(this.app, this.plugin.settings, person, event, async () => {
-					await this.plugin.saveSettings();
-					this.renderer?.setLayers(layers);
-					this.layerPanel?.update(layers);
-					this.onDataUpdated();
-				}, layers);
+				if (person) showNodeContextMenu(this.app, this.plugin.settings, person, event, () => this.plugin.saveSettings(), layers);
 			},
 			getTooltipLines: (id) => {
 				const person = id === CENTER_NODE_ID

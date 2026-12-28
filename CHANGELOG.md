@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.8
+
+- Cancel pending vault reindexing when the graph closes.
+- Avoid duplicate graph updates after layout changes and context-menu edits.
+- Save pending graph filters and camera position before closing the standalone view.
+
 ## 1.3.7
 
 - Changed the displayed plugin author name from `oxilldat` to `oxill`.

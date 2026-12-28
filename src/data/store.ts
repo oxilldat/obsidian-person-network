@@ -30,7 +30,7 @@ export class DataStore extends Component {
 	private readonly app: App;
 	private readonly getSettings: () => PluginSettings;
 	private readonly listeners = new Set<Listener>();
-	private readonly requestReindex: () => void;
+	private readonly requestReindex: ReturnType<typeof debounced>;
 	private snapshot: GraphSnapshot = EMPTY_SNAPSHOT;
 
 	constructor(app: App, getSettings: () => PluginSettings) {
@@ -55,6 +55,7 @@ export class DataStore extends Component {
 	}
 
 	override onunload(): void {
+		this.requestReindex.cancel();
 		this.listeners.clear();
 	}
 

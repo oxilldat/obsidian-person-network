@@ -9,8 +9,19 @@ export class Component {
 }
 export class TFile {}
 export class AbstractInputSuggest {}
-export function debounce<T extends (...args: never[]) => void>(fn: T): T {
-	return fn;
+export function debounce(fn: () => void, delay = 200) {
+	let timer: ReturnType<typeof setTimeout> | undefined;
+	const cancel = () => {
+		clearTimeout(timer);
+		timer = undefined;
+	};
+	return Object.assign(() => {
+		cancel();
+		timer = setTimeout(() => {
+			timer = undefined;
+			fn();
+		}, delay);
+	}, { cancel });
 }
 export function getAllTags(): string[] | null {
 	return null;

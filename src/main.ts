@@ -22,6 +22,7 @@ export default class PersonNetworkPlugin extends Plugin {
 
 	async onload(): Promise<void> {
 		await this.loadSettings();
+		this.register(() => this.refreshOpenViews.cancel());
 		setLocale("auto");
 
 		this.registerView(VIEW_TYPE_PERSON_NETWORK, (leaf) => new PersonNetworkView(leaf, this));

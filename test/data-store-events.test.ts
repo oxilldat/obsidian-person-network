@@ -1,9 +1,12 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { DataStore } from "../src/data/store";
 import { DEFAULT_SETTINGS } from "../src/settings/defaults";
 
 describe("DataStore vault refresh events", () => {
-	it("reindexes after notes are created or modified", () => {
+	afterEach(() => vi.useRealTimers());
+
+	it("coalesces note changes and cancels pending reindex on unload", () => {
+		vi.useFakeTimers();
 		const metadataHandlers = new Map<string, () => void>();
 		const vaultHandlers = new Map<string, () => void>();
 		const app = {
@@ -31,6 +34,12 @@ describe("DataStore vault refresh events", () => {
 
 		vaultHandlers.get("create")?.();
 		vaultHandlers.get("modify")?.();
-		expect(reindex).toHaveBeenCalledTimes(3);
+		vi.advanceTimersByTime(250);
+		expect(reindex).toHaveBeenCalledTimes(2);
+
+		vaultHandlers.get("modify")?.();
+		store.onunload();
+		vi.advanceTimersByTime(250);
+		expect(reindex).toHaveBeenCalledTimes(2);
 	});
 });

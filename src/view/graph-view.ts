@@ -89,7 +89,6 @@ export class PersonNetworkView extends ItemView {
 				this.plugin.settings.layoutModel = model;
 				this.layerPanel?.setVisible(model === "spatial");
 				void this.plugin.saveSettings();
-				this.dataStore?.reindex();
 			},
 			onChange: (filter) => this.applyFilter(filter),
 			onForcesChange: (forces) => { this.renderer?.setForces(forces); this.persistState(); },
@@ -105,12 +104,7 @@ export class PersonNetworkView extends ItemView {
 				const person = id === CENTER_NODE_ID
 					? this.peopleById.get(this.plugin.settings.selfNotePath)
 					: this.peopleById.get(id);
-				if (person) showNodeContextMenu(this.app, this.plugin.settings, person, event, async () => {
-					await this.plugin.saveSettings();
-					this.renderer?.setLayers(layers);
-					this.layerPanel?.update(layers);
-					this.dataStore?.reindex();
-				}, layers);
+				if (person) showNodeContextMenu(this.app, this.plugin.settings, person, event, () => this.plugin.saveSettings(), layers);
 			},
 			onViewChanged: () => this.persistState(),
 			getTooltipLines: (id) => {
@@ -142,7 +136,11 @@ export class PersonNetworkView extends ItemView {
 
 	// eslint-disable-next-line @typescript-eslint/require-await -- ItemView requires an async signature
 	override async onClose(): Promise<void> {
+		this.persistState.run();
+		if (this.dataStore) this.removeChild(this.dataStore);
+		this.dataStore = null;
 		this.renderer?.destroy();
+		this.renderer = null;
 		this.filterPanel?.destroy();
 		this.tooltip?.destroy();
 		this.layerPanel?.destroy();
@@ -150,6 +148,7 @@ export class PersonNetworkView extends ItemView {
 
 	/** Called by the plugin after settings change, so role edits etc. show up without reopening the view. */
 	onSettingsChanged(): void {
+		if (!this.renderer) return;
 		const layers = this.plugin.settings.layers;
 		this.renderer?.setLayers(layers);
 		this.layerPanel?.update(layers);
